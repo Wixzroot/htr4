@@ -12,6 +12,8 @@ interface GameHostingSectionProps {
 
 export const GameHostingSection: React.FC<GameHostingSectionProps> = ({ activeCurrency = 'INR' }) => {
   const getPrice = (inrVal: number) => {
+    if (activeCurrency === 'USD') return `$${(inrVal / 83).toFixed(2)}`;
+    if (activeCurrency === 'EUR') return `€${(inrVal / 90).toFixed(2)}`;
     return `₹${inrVal}`;
   };
 

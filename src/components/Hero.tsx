@@ -25,6 +25,8 @@ export const Hero: React.FC<HeroProps> = ({ settings, activeCurrency = 'INR' }) 
   };
 
   const getPrice = (inrVal: number) => {
+    if (activeCurrency === 'USD') return `$${(inrVal / 83).toFixed(2)}`;
+    if (activeCurrency === 'EUR') return `€${(inrVal / 90).toFixed(2)}`;
     return `₹${inrVal}`;
   };
 
@@ -102,14 +104,12 @@ export const Hero: React.FC<HeroProps> = ({ settings, activeCurrency = 'INR' }) 
                 <ChevronRight size={18} />
               </Link>
 
-              <a 
-                href={settings.discord_url || 'https://discord.gg/hectorhosting'}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link 
+                to="/portal"
                 className="px-6 py-3.5 bg-[#120e20] hover:bg-[#1a142e] border border-purple-900/40 text-slate-200 hover:text-white font-bold text-sm rounded-lg transition-all"
               >
-                Join Discord
-              </a>
+                Register Account
+              </Link>
             </motion.div>
           </div>
 

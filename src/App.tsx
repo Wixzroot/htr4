@@ -12,19 +12,16 @@ import { doc, onSnapshot, collection } from 'firebase/firestore';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ContentPage } from './components/ContentPage';
 import { Home } from './pages/Home';
-import { GameServersPage } from './pages/GameServersPage';
-import { GamePricingPage } from './pages/GamePricingPage';
-import { VpsHostingPage } from './pages/VpsHostingPage';
-import { DiscordBotPage } from './pages/DiscordBotPage';
-import { DedicatedServersPage } from './pages/DedicatedServersPage';
+import { PlansPage } from './pages/PlansPage';
 import { Footer } from './components/Footer';
+import { Portal } from './components/Portal';
 
 export default function App() {
   const [data, setData] = useState<AppData>(DEFAULT_DATA);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isAdminMode, setIsAdminMode] = useState(false);
-  const [activeCurrency] = useState<'INR'>('INR');
+  const [activeCurrency, setActiveCurrency] = useState<'USD' | 'INR' | 'EUR'>('USD');
   const [feedbackForm, setFeedbackForm] = useState({ name: '', msg: '', rating: 5 });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -124,12 +121,19 @@ export default function App() {
 
   const handleOrder = (plan: Plan) => {
     const phone = data.settings.whatsapp_number.replace(/\D/g, '');
-    const priceVal = plan.price_inr || plan.price;
+    
+    const getPrice = () => {
+      if (activeCurrency === 'INR') return { symbol: '₹', value: plan.price_inr || plan.price };
+      if (activeCurrency === 'EUR') return { symbol: '€', value: plan.price_eur || plan.price };
+      return { symbol: '$', value: plan.price };
+    };
+    
+    const { symbol, value } = getPrice();
 
     const message = data.settings.whatsapp_message
       .replace('{plan}', plan.name)
-      .replace('{price}', priceVal)
-      .replace('{currency}', '₹')
+      .replace('{price}', value)
+      .replace('{currency}', symbol)
       .replace('{features}', plan.features.join(', '))
       + `\n\nConfig:\n📍 Loc: ${plan.location}\n⚙️ Node: ${plan.node}`;
     
@@ -178,6 +182,8 @@ export default function App() {
         <Navbar 
           settings={data.settings} 
           toggleTheme={toggleTheme} 
+          activeCurrency={activeCurrency}
+          setActiveCurrency={setActiveCurrency}
         />
         
         <main>
@@ -190,72 +196,11 @@ export default function App() {
                 submitFeedback={submitFeedback}
               />
             } />
-            <Route path="/game-servers" element={
-              <GameServersPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/games" element={
-              <GameServersPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/game/:gameId" element={
-              <GamePricingPage 
-                data={data}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/vps-hosting" element={
-              <VpsHostingPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/vps" element={
-              <VpsHostingPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/discord-bot-hosting" element={
-              <DiscordBotPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/discord-bot" element={
-              <DiscordBotPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/dedicated-servers" element={
-              <DedicatedServersPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
-            <Route path="/dedicated" element={
-              <DedicatedServersPage 
-                data={data}
-                activeCurrency={activeCurrency}
-                handleOrder={handleOrder}
-              />
-            } />
             <Route path="/plans" element={
-              <VpsHostingPage 
+              <PlansPage 
                 data={data}
                 activeCurrency={activeCurrency}
+                setActiveCurrency={setActiveCurrency}
                 handleOrder={handleOrder}
               />
             } />
@@ -265,6 +210,7 @@ export default function App() {
             <Route path="/refund" element={<ContentPage title="Refund Policy" content={data.refund} />} />
             <Route path="/tos" element={<ContentPage title="Terms of Service" content={data.tos} />} />
             <Route path="/legal" element={<ContentPage title="Legal Notices" content={data.legal} />} />
+            <Route path="/portal" element={<Portal />} />
           </Routes>
         </main>
 

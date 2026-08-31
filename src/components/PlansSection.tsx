@@ -6,9 +6,9 @@ import { AnimatePresence } from 'motion/react';
 interface PlansSectionProps {
   data: AppData;
   filteredPlans: Plan[];
-  activeCurrency?: 'USD' | 'INR' | 'EUR';
+  activeCurrency: 'USD' | 'INR' | 'EUR';
   activeCategory: string;
-  setActiveCurrency?: (c: 'USD' | 'INR' | 'EUR') => void;
+  setActiveCurrency: (c: 'USD' | 'INR' | 'EUR') => void;
   setActiveCategory: (c: string) => void;
   handleOrder: (plan: Plan) => void;
 }
@@ -16,7 +16,9 @@ interface PlansSectionProps {
 export const PlansSection: React.FC<PlansSectionProps> = ({
   data,
   filteredPlans,
+  activeCurrency,
   activeCategory,
+  setActiveCurrency,
   setActiveCategory,
   handleOrder,
 }) => {
@@ -30,6 +32,22 @@ export const PlansSection: React.FC<PlansSectionProps> = ({
           </div>
           
           <div className="flex flex-col gap-4 items-start md:items-end">
+            <div className="flex bg-[#120e20] p-1 rounded-lg border border-purple-900/40">
+               {(['USD', 'INR', 'EUR'] as const).map(c => (
+                  <button 
+                     key={c}
+                     onClick={() => setActiveCurrency(c)}
+                     className={`px-4 py-1.5 rounded-md text-[11px] font-mono font-bold transition-all ${
+                        activeCurrency === c 
+                          ? 'bg-purple-600 text-white shadow-md' 
+                          : 'text-slate-400 hover:text-white'
+                     }`}
+                  >
+                     {c}
+                  </button>
+               ))}
+            </div>
+
             <div className="flex flex-wrap gap-2">
               <button 
                 onClick={() => setActiveCategory('ALL')}
@@ -64,6 +82,7 @@ export const PlansSection: React.FC<PlansSectionProps> = ({
               <PlanCard 
                 key={plan.id} 
                 plan={plan} 
+                currency={activeCurrency} 
                 onOrder={handleOrder}
               />
             ))}

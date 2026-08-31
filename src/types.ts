@@ -48,16 +48,6 @@ export interface Feedback {
 export interface Settings {
   site_name: string;
   tagline: string;
-  brand_name?: string;
-  announcement_text?: string;
-  show_announcement?: boolean;
-  support_email?: string;
-  discord_url?: string;
-  billing_url?: string;
-  upi_id?: string;
-  payment_instructions?: string;
-  maintenance_mode?: boolean;
-  maintenance_message?: string;
   theme: 'dark' | 'light';
   font: string;
   color: string;

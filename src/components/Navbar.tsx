@@ -9,11 +9,15 @@ import { Logo } from './Logo';
 interface NavbarProps {
   settings: Settings;
   toggleTheme: () => void;
+  activeCurrency: 'USD' | 'INR' | 'EUR';
+  setActiveCurrency: (currency: 'USD' | 'INR' | 'EUR') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ 
   settings, 
   toggleTheme,
+  activeCurrency,
+  setActiveCurrency
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -31,26 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* Maintenance Mode Banner */}
-      {settings.maintenance_mode && (
-        <div className="bg-amber-600/90 text-white text-xs font-semibold py-2 px-4 text-center border-b border-amber-500/50 flex items-center justify-center gap-2 sticky top-0 z-[60]">
-          <Shield className="animate-pulse text-amber-200" size={14} />
-          <span>{settings.maintenance_message || 'System scheduled maintenance is currently active. All infrastructure servers remain online.'}</span>
-        </div>
-      )}
-
-      {/* Top Announcement Alert Bar */}
-      {settings.show_announcement && settings.announcement_text && !settings.maintenance_mode && (
-        <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-900 text-purple-100 text-xs py-2 px-4 text-center border-b border-purple-500/30 font-medium flex items-center justify-center gap-2 sticky top-0 z-[60]">
-          <Zap className="text-yellow-400 animate-pulse" size={13} />
-          <span>{settings.announcement_text}</span>
-        </div>
-      )}
-
       <nav 
-        className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
-          settings.show_announcement || settings.maintenance_mode ? 'top-[33px]' : 'top-0'
-        } ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled 
             ? 'bg-[#07060b]/95 backdrop-blur-xl py-3 border-b border-purple-900/40 shadow-2xl' 
             : 'bg-[#07060b]/80 backdrop-blur-md py-4 border-b border-purple-900/20'
@@ -60,8 +46,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <Logo size={38} className="group-hover:scale-105 transition-transform duration-200 drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]" />
-            <span className="text-xl font-extrabold tracking-tight text-white font-sans flex items-center gap-1">
-              Hector<span className="text-purple-400">Hosting</span>
+            <span className="text-xl font-extrabold tracking-tight text-white font-sans flex items-center gap-1.5">
+              {siteTitle}
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-500/30 font-semibold uppercase tracking-wider">
+                Cloud
+              </span>
             </span>
           </Link>
 
@@ -80,10 +69,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseEnter={() => setActiveDropdown('game')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <Link to="/game-servers" className="text-xs font-semibold text-slate-300 hover:text-purple-300 transition-colors flex items-center gap-1.5 py-2">
-                <Gamepad2 size={14} className="text-purple-400" /> Game Servers
+              <button className="text-xs font-semibold text-slate-300 hover:text-purple-300 transition-colors flex items-center gap-1.5 py-2">
+                <Gamepad2 size={14} className="text-purple-400" /> Game Hosting
                 <ChevronDown size={14} className="text-slate-400" />
-              </Link>
+              </button>
 
               <AnimatePresence>
                 {activeDropdown === 'game' && (
@@ -93,25 +82,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                     exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full left-0 w-64 p-3 bg-[#120e20] border border-purple-900/40 rounded-xl shadow-2xl space-y-1 z-50"
                   >
-                    <Link to="/game-servers" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
+                    <Link to="/plans" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
                       <Box size={16} className="text-emerald-400" />
                       <div>
-                        <div className="font-bold">Minecraft Java & Bedrock</div>
-                        <div className="text-[10px] text-slate-400">Pterodactyl, Spigot & Paper</div>
+                        <div className="font-bold">Minecraft Hosting</div>
+                        <div className="text-[10px] text-slate-400">Pterodactyl, Spigot & Forge</div>
                       </div>
                     </Link>
-                    <Link to="/game-servers" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
-                      <Zap size={16} className="text-amber-400" />
-                      <div>
-                        <div className="font-bold">Palworld & Rust</div>
-                        <div className="text-[10px] text-slate-400">High-RAM dedicated slots</div>
-                      </div>
-                    </Link>
-                    <Link to="/game-servers" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
+                    <Link to="/plans" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
                       <Bot size={16} className="text-purple-400" />
                       <div>
-                        <div className="font-bold">FiveM, Valheim & ARK</div>
-                        <div className="text-[10px] text-slate-400">10Gbps DDoS Protected</div>
+                        <div className="font-bold">Discord Bot Hosting</div>
+                        <div className="text-[10px] text-slate-400">Node.js, Python & Java 24/7</div>
+                      </div>
+                    </Link>
+                    <Link to="/plans" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
+                      <Zap size={16} className="text-amber-400" />
+                      <div>
+                        <div className="font-bold">Rust & Palworld</div>
+                        <div className="text-[10px] text-slate-400">High-RAM dedicated slots</div>
                       </div>
                     </Link>
                   </motion.div>
@@ -126,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button className="text-xs font-semibold text-slate-300 hover:text-purple-300 transition-colors flex items-center gap-1.5 py-2">
-                <Server size={14} className="text-purple-400" /> Infrastructure
+                <Server size={14} className="text-purple-400" /> Other Hosting
                 <ChevronDown size={14} className="text-slate-400" />
               </button>
 
@@ -138,25 +127,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                     exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full left-0 w-64 p-3 bg-[#120e20] border border-purple-900/40 rounded-xl shadow-2xl space-y-1 z-50"
                   >
-                    <Link to="/vps-hosting" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
+                    <Link to="/plans" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
                       <Cpu size={16} className="text-purple-400" />
                       <div>
                         <div className="font-bold">KVM VPS Hosting</div>
                         <div className="text-[10px] text-slate-400">Ryzen & EPYC India/Germany</div>
                       </div>
                     </Link>
-                    <Link to="/discord-bot-hosting" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
-                      <Bot size={16} className="text-emerald-400" />
+                    <Link to="/plans" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
+                      <Server size={16} className="text-slate-300" />
                       <div>
-                        <div className="font-bold">Discord Bot Hosting</div>
-                        <div className="text-[10px] text-slate-400">Node.js, Python 24/7 Uptime</div>
-                      </div>
-                    </Link>
-                    <Link to="/dedicated-servers" className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-purple-950/50 text-xs text-slate-200 hover:text-purple-300 transition-colors">
-                      <Server size={16} className="text-amber-400" />
-                      <div>
-                        <div className="font-bold">Bare Metal Dedicated</div>
-                        <div className="text-[10px] text-slate-400">100% Unthrottled Silicon</div>
+                        <div className="font-bold">Web Hosting</div>
+                        <div className="text-[10px] text-slate-400">cPanel / DirectAdmin SSL</div>
                       </div>
                     </Link>
                   </motion.div>
@@ -219,17 +201,35 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* Right Controls: Currency Badge & Get Started Button */}
+          {/* Right Controls: Currency Switcher & Get Started Button */}
           <div className="hidden sm:flex items-center gap-4">
-            {/* Indian Hosting INR Badge */}
-            <div className="px-3 py-1.5 bg-[#0f0b1a] border border-purple-900/40 rounded-xl text-xs font-bold font-mono text-purple-300 flex items-center gap-1.5 shadow-inner">
-              <span>🇮🇳</span>
-              <span>INR (₹)</span>
+            {/* Currency Pill Switcher */}
+            <div className="flex bg-[#0f0b1a] border border-purple-900/40 rounded-xl p-1 shadow-inner">
+              <button
+                onClick={() => setActiveCurrency('USD')}
+                className={`px-3 py-1.5 rounded-lg text-[11px] font-bold font-mono transition-all ${
+                  activeCurrency === 'USD'
+                    ? 'bg-purple-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                $ USD
+              </button>
+              <button
+                onClick={() => setActiveCurrency('INR')}
+                className={`px-3 py-1.5 rounded-lg text-[11px] font-bold font-mono transition-all ${
+                  activeCurrency === 'INR'
+                    ? 'bg-purple-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                ₹ INR
+              </button>
             </div>
 
             {/* Get Started CTA */}
             <Link 
-              to="/vps-hosting"
+              to="/plans"
               className="px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-purple-900/40 transition-all flex items-center gap-2 hover:scale-[1.02]"
             >
               Get Started
@@ -258,17 +258,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Link to="/" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
                   <Home size={16} className="text-purple-400" /> Home
                 </Link>
-                <Link to="/game-servers" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
-                  <Gamepad2 size={16} className="text-purple-400" /> Game Servers
+                <Link to="/plans" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
+                  <Gamepad2 size={16} className="text-purple-400" /> Game Hosting Plans
                 </Link>
-                <Link to="/vps-hosting" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
-                  <Cpu size={16} className="text-purple-400" /> KVM VPS Hosting
-                </Link>
-                <Link to="/discord-bot-hosting" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
-                  <Bot size={16} className="text-purple-400" /> Discord Bot Hosting
-                </Link>
-                <Link to="/dedicated-servers" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
-                  <Server size={16} className="text-purple-400" /> Dedicated Bare Metal
+                <Link to="/plans" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
+                  <Server size={16} className="text-purple-400" /> VPS & Web Hosting
                 </Link>
                 <Link to="/about" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
                   <Building2 size={16} className="text-purple-400" /> Company & Network
@@ -276,15 +270,28 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Link to="/tos" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2">
                   <Scale size={16} className="text-purple-400" /> Legal & SLA
                 </Link>
+                <Link to="/portal" onClick={() => setIsOpen(false)} className="text-sm font-bold flex items-center gap-2 text-purple-400">
+                  <Shield size={16} /> Client Portal
+                </Link>
 
                 <div className="flex items-center justify-between pt-4 border-t border-purple-900/30">
-                  <div className="px-3 py-1.5 bg-[#120e20] border border-purple-900/40 rounded-xl text-xs font-bold font-mono text-purple-300 flex items-center gap-1.5">
-                    <span>🇮🇳</span>
-                    <span>INR (₹)</span>
+                  <div className="flex bg-[#120e20] border border-purple-900/40 rounded-xl p-1">
+                    <button
+                      onClick={() => setActiveCurrency('USD')}
+                      className={`px-3 py-1 text-xs font-bold font-mono rounded-lg ${activeCurrency === 'USD' ? 'bg-purple-600 text-white' : 'text-slate-400'}`}
+                    >
+                      $ USD
+                    </button>
+                    <button
+                      onClick={() => setActiveCurrency('INR')}
+                      className={`px-3 py-1 text-xs font-bold font-mono rounded-lg ${activeCurrency === 'INR' ? 'bg-purple-600 text-white' : 'text-slate-400'}`}
+                    >
+                      ₹ INR
+                    </button>
                   </div>
 
                   <Link 
-                    to="/vps-hosting"
+                    to="/plans"
                     onClick={() => setIsOpen(false)}
                     className="px-5 py-2 bg-purple-600 text-white font-bold text-xs rounded-xl"
                   >

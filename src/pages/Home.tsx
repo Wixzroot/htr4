@@ -54,10 +54,10 @@ export const Home: React.FC<HomeProps> = ({
                 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link 
-                    to="/vps-hosting"
+                    to="/plans"
                     className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-lg shadow-lg shadow-purple-900/40 transition-all text-xs uppercase tracking-wider"
                   >
-                    Explore VPS Hosting
+                    View Pricing Plans
                     <ArrowRight size={16} />
                   </Link>
 
@@ -101,10 +101,7 @@ export const Home: React.FC<HomeProps> = ({
       <TestimonialsSection testimonials={data.testimonials} />
 
       {/* Frequently Asked Questions Section */}
-      <FaqSection 
-        supportEmail={data.settings.support_email} 
-        discordUrl={data.settings.discord_url} 
-      />
+      <FaqSection />
     </div>
   );
 };

@@ -5,16 +5,18 @@ import { Plan } from '../types';
 
 interface PlanCardProps {
   plan: Plan;
-  currency?: 'USD' | 'INR' | 'EUR';
+  currency: 'USD' | 'INR' | 'EUR';
   onOrder: (plan: Plan) => void;
 }
 
-export const PlanCard: React.FC<PlanCardProps> = ({ plan, onOrder }) => {
+export const PlanCard: React.FC<PlanCardProps> = ({ plan, currency, onOrder }) => {
   const badgeLower = (plan.badge || '').toLowerCase();
   const isPopular = badgeLower.includes('popular') || badgeLower.includes('best') || badgeLower.includes('ultimate');
 
   const getPrice = () => {
-    return { symbol: '₹', value: plan.price_inr || plan.price };
+    if (currency === 'INR') return { symbol: '₹', value: plan.price_inr || plan.price };
+    if (currency === 'EUR') return { symbol: '€', value: plan.price_eur || plan.price };
+    return { symbol: '$', value: plan.price };
   };
 
   const { symbol, value } = getPrice();

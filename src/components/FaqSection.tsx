@@ -45,15 +45,7 @@ const DEFAULT_FAQS: FaqItem[] = [
   }
 ];
 
-interface FaqSectionProps {
-  supportEmail?: string;
-  discordUrl?: string;
-}
-
-export const FaqSection: React.FC<FaqSectionProps> = ({
-  supportEmail = 'support@hectorhosting.com',
-  discordUrl = 'https://discord.gg/hectorhosting'
-}) => {
+export const FaqSection: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [openFaqId, setOpenFaqId] = useState<string | null>('faq-1');
 
@@ -213,9 +205,9 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                   <ExternalLink size={15} className="text-slate-500 group-hover:text-purple-400 transition-colors" />
                 </Link>
 
-                 {/* Discord Support */}
+                {/* Discord Support */}
                 <a
-                  href={discordUrl}
+                  href="https://discord.gg"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3.5 bg-[#120e20] hover:bg-purple-900/20 border border-purple-900/40 hover:border-purple-500/50 rounded-xl transition-all group"
@@ -237,8 +229,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                 </a>
 
                 {/* Support Ticket */}
-                <a
-                  href={`mailto:${supportEmail}`}
+                <Link
+                  to="/portal"
                   className="flex items-center justify-between p-3.5 bg-[#120e20] hover:bg-purple-900/20 border border-purple-900/40 hover:border-purple-500/50 rounded-xl transition-all group"
                 >
                   <div className="flex items-center gap-3">
@@ -247,15 +239,15 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                     </div>
                     <div>
                       <h4 className="text-xs font-bold text-white group-hover:text-purple-300 transition-colors">
-                        Email Support
+                        Support Ticket
                       </h4>
                       <p className="text-[11px] text-slate-400">
-                        Open a support thread
+                        Open a ticket
                       </p>
                     </div>
                   </div>
                   <ExternalLink size={15} className="text-slate-500 group-hover:text-purple-400 transition-colors" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

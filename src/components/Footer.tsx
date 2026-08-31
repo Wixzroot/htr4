@@ -32,7 +32,6 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ data, setIsAdminMode }) => {
   const brandName = data.settings.site_name && data.settings.site_name !== 'Untitled' ? data.settings.site_name : 'HectorHosting';
-  const whatsappPhone = data.settings.whatsapp_number ? data.settings.whatsapp_number.replace(/\D/g, '') : '';
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -131,27 +130,51 @@ export const Footer: React.FC<FooterProps> = ({ data, setIsAdminMode }) => {
               </h4>
               <ul className="space-y-3 text-xs">
                 <li>
-                  <Link to="/game-servers" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
                     <Gamepad2 size={14} className="text-purple-400 shrink-0" />
-                    <span>Game Servers</span>
+                    <span>Minecraft Hosting</span>
                   </Link>
                 </li>
                 <li>
-                  <Link to="/vps-hosting" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <Gamepad2 size={14} className="text-purple-400 shrink-0" />
+                    <span>Palworld Hosting</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <Gamepad2 size={14} className="text-purple-400 shrink-0" />
+                    <span>Hytale Hosting</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
                     <Cpu size={14} className="text-purple-400 shrink-0" />
-                    <span>KVM VPS Hosting</span>
+                    <span>Environment Hosting</span>
                   </Link>
                 </li>
                 <li>
-                  <Link to="/discord-bot-hosting" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <Server size={14} className="text-purple-400 shrink-0" />
+                    <span>VPS Hosting</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <Globe size={14} className="text-purple-400 shrink-0" />
+                    <span>Web Hosting</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <Cloud size={14} className="text-purple-400 shrink-0" />
+                    <span>Cloud Storage</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/plans" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
                     <Bot size={14} className="text-purple-400 shrink-0" />
                     <span>Discord Bot Hosting</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/dedicated-servers" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
-                    <Server size={14} className="text-purple-400 shrink-0" />
-                    <span>Dedicated Bare Metal</span>
                   </Link>
                 </li>
               </ul>
@@ -182,10 +205,16 @@ export const Footer: React.FC<FooterProps> = ({ data, setIsAdminMode }) => {
                   </Link>
                 </li>
                 <li>
-                  <a href={`mailto:${data.settings.support_email || 'support@hectorhosting.com'}`} className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                  <Link to="/portal" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                    <LayoutGrid size={14} className="text-purple-400 shrink-0" />
+                    <span>Client Portal</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/portal" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
                     <Headphones size={14} className="text-purple-400 shrink-0" />
                     <span>Contact Support</span>
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -203,10 +232,10 @@ export const Footer: React.FC<FooterProps> = ({ data, setIsAdminMode }) => {
                   </Link>
                 </li>
                 <li>
-                  <a href={whatsappPhone ? `https://wa.me/${whatsappPhone}` : `mailto:${data.settings.support_email || 'support@hectorhosting.com'}`} className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
+                  <Link to="/portal" className="text-slate-400 hover:text-purple-300 transition-colors flex items-center gap-2">
                     <PhoneCall size={14} className="text-purple-400 shrink-0" />
                     <span>Contact Us</span>
-                  </a>
+                  </Link>
                 </li>
               </ul>
 
