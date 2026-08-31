@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-acc: "Space Grotesk", sans-serif;
+
+  --color-bg: var(--color-bg);
+  --color-bg-alt: var(--color-bg-alt);
+  --color-card: var(--color-card);
+  --color-border: var(--color-border);
+  --color-border-hover: var(--color-border-hover);
+  --color-foreground: var(--color-foreground);
+  --color-foreground-muted: var(--color-foreground-muted);
+  --color-foreground-dim: var(--color-foreground-dim);
+  --color-accent: var(--accent);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-foreground: var(--inv);
+  --color-inv: var(--inv);
+}
+
+:root {
+  --color-bg: #07060b;
+  --color-bg-alt: #0d0a16;
+  --color-card: #120e20;
+  --color-border: #231b36;
+  --color-border-hover: #382c56;
+  --color-foreground: #f8fafc;
+  --color-foreground-muted: #94a3b8;
+  --color-foreground-dim: #64748b;
+  --inv: #ffffff;
+  --accent: #9333ea;
+  --accent-muted: #c084fc;
+  --radius: 0.75rem;
+}
+
+[data-theme='light'] {
+  --color-bg: #f8fafc;
+  --color-bg-alt: #f1f5f9;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+  --color-foreground: #0f172a;
+  --color-foreground-muted: #475569;
+  --color-foreground-dim: #94a3b8;
+  --inv: #ffffff;
+  --accent: #4f46e5;
+}
+
+/* Color Accent Variables */
+[data-color='gold'] { --accent: #f59e0b; --accent-muted: #d97706; }
+[data-color='blue'] { --accent: #6366f1; --accent-muted: #4f46e5; }
+[data-color='green'] { --accent: #10b981; --accent-muted: #059669; }
+[data-color='red'] { --accent: #ef4444; --accent-muted: #dc2626; }
+[data-color='purple'] { --accent: #a855f7; --accent-muted: #9333ea; }
+
+/* Font Theme Overrides */
+[data-font='bebas'] { --font-display: "Bebas Neue", sans-serif; }
+[data-font='space'] { --font-display: "Space Grotesk", sans-serif; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.font-display { font-family: var(--font-display); }
+.font-acc { font-family: var(--font-acc); }
+
+@layer components {
+  .glass {
+    @apply bg-foreground/5 backdrop-blur-xl border-foreground/10;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
